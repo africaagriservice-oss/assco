@@ -20,6 +20,16 @@ document.getElementById('contactForm')?.addEventListener('submit', event => {
     feedback.textContent = 'يرجى إدخال الاسم ورقم الهاتف.';
     return;
   }
-  feedback.textContent = 'تم التحقق من البيانات في هذه النسخة التجريبية. يلزم ربط النموذج بخادم الشركة لتسليم الطلب فعلياً.';
-  form.reset();
+  const text = [
+    'طلب جديد من موقع الشركة',
+    'الاسم: ' + data.name.trim(),
+    'الهاتف: ' + data.phone.trim(),
+    'الصفة: ' + data.type,
+    'الولاية / المنطقة: ' + data.location,
+    'نوع الطلب: ' + data.subject,
+    'التفاصيل: ' + data.message
+  ].join('\n');
+  const number = event.submitter?.dataset.wa || '249912318773';
+  feedback.textContent = 'جارٍ فتح واتساب. اضغط زر الإرسال هناك لإتمام الطلب.';
+  window.location.href = 'https://wa.me/' + number + '?text=' + encodeURIComponent(text);
 });
